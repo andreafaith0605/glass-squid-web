@@ -9,9 +9,25 @@ const localStorageMock = {
   clear: vi.fn(),
 }
 
+// Use existing jsdom window and set localStorage on it
 Object.defineProperty(window, 'localStorage', {
   value: localStorageMock,
   writable: true,
+  configurable: true,
+})
+
+// Also expose on globalThis for test access
+Object.defineProperty(globalThis, 'localStorage', {
+  value: localStorageMock,
+  writable: true,
+  configurable: true,
+})
+
+// Also expose on global (Node.js global)
+Object.defineProperty(global, 'localStorage', {
+  value: localStorageMock,
+  writable: true,
+  configurable: true,
 })
 
 // Mock matchMedia
@@ -27,6 +43,7 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
   writable: true,
+  configurable: true,
 })
 
 // Mock IntersectionObserver
@@ -39,6 +56,7 @@ class MockIntersectionObserver {
 Object.defineProperty(window, 'IntersectionObserver', {
   value: MockIntersectionObserver,
   writable: true,
+  configurable: true,
 })
 
 // Mock import.meta
@@ -50,6 +68,7 @@ Object.defineProperty(globalThis, 'import', {
     },
   },
   writable: true,
+  configurable: true,
 })
 
 // Mock useRuntimeConfig globally

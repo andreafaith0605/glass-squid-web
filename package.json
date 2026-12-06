@@ -8,8 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run -c vitest.config.mjs",
+    "test:watch": "vitest -c vitest.config.mjs",
     "lint": "eslint . --ext .vue,.js,.ts",
     "typecheck": "nuxt typecheck"
   },

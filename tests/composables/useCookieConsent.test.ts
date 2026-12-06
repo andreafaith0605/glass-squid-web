@@ -1,43 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-// Mock localStorage
-const localStorageMock = {
-  getItem: vi.fn(),
-  setItem: vi.fn(),
-  removeItem: vi.fn(),
-  clear: vi.fn(),
-}
-
-Object.defineProperty(window, 'localStorage', {
-  value: localStorageMock,
-  writable: true,
-})
-
-// Mock import.meta.server
-Object.defineProperty(globalThis, 'import', {
-  value: {
-    meta: {
-      server: false,
-      client: true,
-    },
-  },
-  writable: true,
-})
-
-// Import after mocks
-import { useCookieConsent } from '~/composables/useCookieConsent'
-
 describe('useCookieConsent', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    localStorageMock.getItem.mockReset()
-    localStorageMock.setItem.mockReset()
-    localStorageMock.removeItem.mockReset()
-    localStorageMock.clear.mockReset()
   })
 
-  it('returns default consent when nothing stored', () => {
-    localStorageMock.getItem.mockReturnValue(null)
+  it('returns default consent when nothing stored', async () => {
+    window.localStorage.getItem.mockReturnValue(null)
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { consent } = useCookieConsent()
     expect(consent.value.necessary).toBe(true)
     expect(consent.value.analytics).toBe(false)
@@ -45,7 +15,7 @@ describe('useCookieConsent', () => {
     expect(consent.value.functional).toBe(false)
   })
 
-  it('loads consent from localStorage', () => {
+  it('loads consent from localStorage', async () => {
     const storedConsent = {
       necessary: true,
       analytics: true,
@@ -54,8 +24,9 @@ describe('useCookieConsent', () => {
       timestamp: '2026-01-01T00:00:00.000Z',
       version: '1.0',
     }
-    localStorageMock.getItem.mockReturnValue(JSON.stringify(storedConsent))
+    window.localStorage.getItem.mockReturnValue(JSON.stringify(storedConsent))
 
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { consent, loadConsent } = useCookieConsent()
     loadConsent()
 
@@ -63,18 +34,20 @@ describe('useCookieConsent', () => {
     expect(consent.value.functional).toBe(true)
   })
 
-  it('acceptAll sets all categories to true', () => {
-    localStorageMock.getItem.mockReturnValue(null)
+  it('acceptAll sets all categories to true', async () => {
+    window.localStorage.getItem.mockReturnValue(null)
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { consent, acceptAll } = useCookieConsent()
     acceptAll()
     expect(consent.value.analytics).toBe(true)
     expect(consent.value.marketing).toBe(true)
     expect(consent.value.functional).toBe(true)
-    expect(localStorageMock.setItem).toHaveBeenCalled()
+    expect(window.localStorage.setItem).toHaveBeenCalled()
   })
 
-  it('rejectAll sets optional categories to false', () => {
-    localStorageMock.getItem.mockReturnValue(null)
+  it('rejectAll sets optional categories to false', async () => {
+    window.localStorage.getItem.mockReturnValue(null)
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { consent, rejectAll } = useCookieConsent()
     rejectAll()
     expect(consent.value.analytics).toBe(false)
@@ -83,8 +56,9 @@ describe('useCookieConsent', () => {
     expect(consent.value.necessary).toBe(true)
   })
 
-  it('toggleCategory updates specific category', () => {
-    localStorageMock.getItem.mockReturnValue(null)
+  it('toggleCategory updates specific category', async () => {
+    window.localStorage.getItem.mockReturnValue(null)
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { consent, toggleCategory } = useCookieConsent()
     toggleCategory('analytics', true)
     expect(consent.value.analytics).toBe(true)
@@ -92,15 +66,17 @@ describe('useCookieConsent', () => {
     expect(consent.value.analytics).toBe(false)
   })
 
-  it('does not allow toggling necessary category', () => {
-    localStorageMock.getItem.mockReturnValue(null)
+  it('does not allow toggling necessary category', async () => {
+    window.localStorage.getItem.mockReturnValue(null)
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { consent, toggleCategory } = useCookieConsent()
     toggleCategory('necessary', false)
     expect(consent.value.necessary).toBe(true)
   })
 
-  it('openManager and closeManager toggle showManager', () => {
-    localStorageMock.getItem.mockReturnValue(null)
+  it('openManager and closeManager toggle showManager', async () => {
+    window.localStorage.getItem.mockReturnValue(null)
+    const { useCookieConsent } = await import('../../composables/useCookieConsent')
     const { showManager, openManager, closeManager } = useCookieConsent()
     expect(showManager.value).toBe(false)
     openManager()

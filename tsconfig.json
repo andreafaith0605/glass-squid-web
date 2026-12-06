@@ -14,5 +14,6 @@
     {
       "path": "./.nuxt/tsconfig.node.json"
     }
-  ]
+  ],
+  "exclude": ["vitest.config.ts", "vitest.config.mts", "**/*.test.ts"]
 }

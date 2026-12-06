@@ -24,6 +24,9 @@ export default defineConfig({
     alias: {
       '~': fileURLToPath(new URL('.', import.meta.url)),
       '@': fileURLToPath(new URL('.', import.meta.url)),
+      '#app': fileURLToPath(new URL('./.nuxt/imports/app.mjs', import.meta.url)),
+      '#components': fileURLToPath(new URL('./.nuxt/imports/components.mjs', import.meta.url)),
+      '#imports': fileURLToPath(new URL('./.nuxt/imports/imports.mjs', import.meta.url)),
     },
   },
 })

@@ -1,10 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
 
   // Global CSS
-  css: ['file:///C:/Users/Lenovo T14/Documents/Projects/glass-squid-ecosystem/glass-squid-web/assets/css/main.css'],
+  css: ['~/assets/css/main.css'],
 
   // App configuration
   app: {
@@ -28,7 +28,11 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/devtools',
     '@nuxt/eslint',
-    '@nuxt/test-utils/module',
+  ],
+
+  // Components - disable directory prefixing so ui/Icon resolves as Icon
+  components: [
+    { path: '~/components', prefix: '' },
   ],
 
   // TypeScript
@@ -50,17 +54,12 @@ export default defineNuxtConfig({
     minify: true,
   },
 
-  // Experimental features
-  experimental: {
-    payloadExtraction: false,
-  },
-
   // Runtime config
   runtimeConfig: {
     public: {
       appName: 'Glass Squid',
-      appUrl: import.meta.env.APP_URL || 'http://localhost:3000',
-      contactEmail: import.meta.env.CONTACT_EMAIL || 'compliance@glass-squid.example',
+      appUrl: process.env.APP_URL || 'http://localhost:3000',
+      contactEmail: process.env.CONTACT_EMAIL || 'compliance@glass-squid.example',
       effectiveDate: 'December 4, 2026',
     },
   },

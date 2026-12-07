@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useRuntimeConfig } from '#app'
 import { ref, computed } from 'vue'
-import { Button } from '#components'
-import { Icon } from '#components'
+import { UiButton as Button } from '#components'
+import { UiIcon as Icon } from '#components'
 
 const config = useRuntimeConfig()
 
@@ -141,7 +141,7 @@ async function submitRequest() {
             <div class="deletion-option-header">
               <input 
                 type="radio" 
-                :name="deletion-type" 
+                :name="'deletion-type'" 
                 :id="option.type" 
                 :value="option.type" 
                 v-model="selectedType"
@@ -207,7 +207,7 @@ async function submitRequest() {
                 autocomplete="email"
                 :disabled="submitStatus === 'loading'"
                 class="form-input"
-                @blur="validateEmail"
+                @blur="isValidEmail(email)"
               />
               <Button 
                 variant="outline" 
@@ -228,7 +228,7 @@ async function submitRequest() {
               <label v-for="option in deletionTypes" :key="option.type" class="radio-label">
                 <input
                   type="radio"
-                  :name="deletion-type"
+                  :name="'deletion-type'"
                   :value="option.type"
                   v-model="selectedType"
                   class="radio-input"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Icon } from '#components'
+import { UiIcon as Icon } from '#components'
 import { useRuntimeConfig } from '#app'
 
 const config = useRuntimeConfig()

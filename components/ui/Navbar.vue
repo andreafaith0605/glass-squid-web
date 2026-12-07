@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Icon } from '#components'
+import { ref } from 'vue'
+import { UiIcon as Icon } from '#components'
 import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
@@ -59,7 +60,7 @@ function navigateTo(path: string) {
         class="navbar-toggle"
         @click="toggleMobileMenu"
         :aria-expanded="isMobileMenuOpen"
-        :aria-controls="mobile-menu"
+        :aria-controls="'mobile-menu'"
         aria-label="Toggle navigation menu"
       >
         <Icon v-if="!isMobileMenuOpen" name="menu" size="24" />

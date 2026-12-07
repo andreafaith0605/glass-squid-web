@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { Navbar } from '#components'
-import { Footer } from '#components'
-import { useCookieConsent } from '#imports'
+import { UiNavbar as Navbar } from '#components'
+import { UiFooter as Footer } from '#components'
+import { useCookieConsent } from '~/composables/useCookieConsent'
 
-const { showManager, openManager } = useCookieConsent()
+const {
+  consent,
+  showManager,
+  acceptAll,
+  rejectAll,
+  saveConsent,
+  closeManager,
+  openManager,
+} = useCookieConsent()
 
 function handleOpenCookieManager() {
   openManager()
@@ -84,20 +92,6 @@ function handleOpenCookieManager() {
     <div v-if="showManager" class="cookie-backdrop" @click="closeManager" />
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref } from 'vue'
-import { useCookieConsent } from '#imports'
-
-const { 
-  consent, 
-  showManager, 
-  acceptAll, 
-  rejectAll, 
-  saveConsent,
-  closeManager 
-} = useCookieConsent()
-</script>
 
 <style scoped>
 .legal-layout {

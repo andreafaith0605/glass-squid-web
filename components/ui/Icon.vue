@@ -35,9 +35,9 @@ const svgContent = computed(() => {
 
 <template>
   <span
-    :class="['icon', class]"
+    :class="['icon', props.class]"
     :style="{ width: size + 'px', height: size + 'px' }"
-    :aria-label="ariaLabel || name"
+    :aria-label="props['aria-label'] || name"
     role="img"
     v-html="svgContent"
   />

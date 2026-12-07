@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Icon } from '#components'
-import { Button } from '#components'
+import { UiIcon as Icon } from '#components'
+import { UiButton as Button } from '#components'
 import { useRuntimeConfig } from '#app'
 
 const config = useRuntimeConfig()

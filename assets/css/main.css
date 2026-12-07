@@ -1,7 +1,7 @@
 /* Glass Squid - Global Styles */
 /* Imports design tokens and sets up base styles */
 
-@import 'file:///C:/Users/Lenovo T14/Documents/Projects/glass-squid-ecosystem/glass-squid-web/assets/design/tokens.css';
+@import '../design/tokens.css';
 
 /* === Reset & Base === */
 *, *::before, *::after {

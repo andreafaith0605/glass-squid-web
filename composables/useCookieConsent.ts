@@ -1,7 +1,7 @@
 /* Glass Squid - Cookie Consent Composable */
 /* Browser-only storage, ready for future server sync */
 
-import { ref, computed, readonly } from 'vue'
+import { ref, computed } from 'vue'
 
 // Cookie consent categories
 export type CookieCategory = 'necessary' | 'analytics' | 'marketing' | 'functional'
@@ -137,10 +137,10 @@ export function useCookieConsent() {
 
   return {
     // State
-    consent: readonly(consent),
-    isLoaded: readonly(isLoaded),
-    showBanner: readonly(showBanner),
-    showManager: readonly(showManager),
+    consent,
+    isLoaded,
+    showBanner,
+    showManager,
 
     // Computed
     hasConsent,
@@ -152,6 +152,7 @@ export function useCookieConsent() {
     loadConsent,
     acceptAll,
     rejectAll,
+    saveConsent,
     toggleCategory,
     openManager,
     closeManager,

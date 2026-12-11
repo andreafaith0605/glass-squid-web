@@ -41,7 +41,8 @@ export default defineEventHandler(async (event) => {
     if (value) headers.set(name, value)
   }
 
-  const body = method === 'GET' || method === 'HEAD' ? undefined : await readRawBody(event, false)
+  const rawBody = method === 'GET' || method === 'HEAD' ? undefined : await readRawBody(event, false)
+  const body = rawBody ? new Uint8Array(rawBody) : undefined
   const target = new URL(apiPath, `${config.glassSquidApiBase.replace(/\/$/, '')}/`)
   target.search = event.node.req.url?.split('?')[1] || ''
 

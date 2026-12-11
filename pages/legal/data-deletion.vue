@@ -4,6 +4,8 @@ import { ref, computed } from 'vue'
 import { UiButton as Button } from '#components'
 import { UiIcon as Icon } from '#components'
 
+definePageMeta({ layout: 'legal' })
+
 const config = useRuntimeConfig()
 
 const lastUpdated = 'December 4, 2026'

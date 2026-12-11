@@ -2,6 +2,8 @@
 import { useRuntimeConfig } from '#app'
 import { UiIcon as Icon } from '#components'
 
+definePageMeta({ layout: 'legal' })
+
 const config = useRuntimeConfig()
 
 const lastUpdated = 'December 4, 2026'
@@ -29,7 +31,8 @@ const serverRecordedData = [
 const thirdParties = [
   { name: 'Supabase (Database, Auth, Storage)', purpose: 'PostgreSQL database, Google OAuth authentication, private file storage for receipts', location: 'Singapore (sin1) region', dpa: 'Yes - Supabase DPA executed' },
   { name: 'Google (OAuth Provider)', purpose: 'User authentication via Google Sign-In (school email)', location: 'Global', dpa: 'Google Workspace for Education / Standard contractual clauses' },
-  { name: 'Vercel (Hosting)', purpose: 'Serverless hosting, edge functions, analytics', location: 'Singapore (sin1) region', dpa: 'Vercel DPA executed' },
+  { name: 'Google Fonts', purpose: 'Delivers the Inter and JetBrains Mono web fonts; Google may receive your IP address and browser request details when the fonts load', location: 'Global', dpa: 'Google Fonts terms and privacy policy apply' },
+  { name: 'Vercel (Hosting)', purpose: 'Serverless hosting and edge functions', location: 'Deployment region', dpa: 'Vercel DPA executed' },
 ]
 </script>
 

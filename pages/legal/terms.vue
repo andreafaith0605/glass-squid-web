@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useRuntimeConfig } from '#app'
 
+definePageMeta({ layout: 'legal' })
+
 const config = useRuntimeConfig()
 
 const lastUpdated = 'December 4, 2026'

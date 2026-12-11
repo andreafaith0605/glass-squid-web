@@ -56,6 +56,9 @@ export default defineNuxtConfig({
 
   // Runtime config
   runtimeConfig: {
+    glassSquidApiBase: process.env.GLASS_SQUID_API_BASE || 'http://localhost:5000',
+    glassSquidApiProxyKey: process.env.GLASS_SQUID_API_PROXY_KEY,
+    glassSquidWebProxyKey: process.env.GLASS_SQUID_WEB_PROXY_KEY,
     public: {
       appName: 'Glass Squid',
       appUrl: process.env.APP_URL || 'http://localhost:3000',

@@ -1,5 +1,13 @@
 # Nuxt Minimal Starter
 
+## API proxy
+
+Browser requests use this app's `/api/*` path. The server forwards only the
+allow-listed web operations to `GLASS_SQUID_API_BASE` and injects
+`GLASS_SQUID_API_PROXY_KEY` and `GLASS_SQUID_WEB_PROXY_KEY`. Set all three
+variables from `.env.example` on the server only; never expose either key to
+the browser or logs.
+
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
 ## Setup

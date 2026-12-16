@@ -49,35 +49,54 @@ button { background: none; padding: 0; border: 0; cursor: pointer; font: inherit
 
 .home {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: 7%;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 5%;
   align-items: center;
   padding-block: clamp(2rem, 5vw, 5rem);
 }
 .eyebrow { font-size: var(--text-sm); font-weight: 600; }
 .eyebrow, h1 span { color: var(--color-primary-700); }
 .home p { max-width: 48ch; font-size: var(--text-lg); margin: 0 0 var(--space-6); }
-.process { padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--color-primary-950); border-radius: var(--radius-lg); }
-.process h2, .process strong { color: white; }
-.process ol { padding: 0; margin: 0; list-style: none; counter-reset: step; }
-.process li {
-  margin-top: var(--space-5);
-  counter-increment: step;
-  color: var(--color-primary-100);
-  padding-left: var(--space-10);
-  position: relative;
-  font-size: var(--text-sm);
+.home .actions { gap: var(--space-4); font-size: var(--text-sm); }
+.process, .roles, .directory {
+  padding-block: var(--space-10);
+  border-top: 1px solid var(--color-border);
 }
+.process ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+  padding: 0;
+  margin: var(--space-6) 0 0;
+  list-style: none;
+  counter-reset: step;
+}
+.process li { counter-increment: step; }
 .process li::before {
-  content: counter(step,decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 3px;
-  font-family: var(--font-mono);
-  color: var(--color-primary-300);
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  color: var(--color-primary-700);
+  font: 600 var(--text-sm) var(--font-mono);
+  border-top: 2px solid var(--color-primary-700);
+  padding-top: var(--space-3);
 }
-.process strong { display: block; font-size: var(--text-base); }
-.directory { margin-bottom: var(--space-12); }
+.process h3 { font-size: var(--text-lg); margin: var(--space-2) 0; color: var(--color-text-primary); }
+.roles { display: grid; grid-template-columns: 1fr 1.75fr; gap: 6%; }
+.roles dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); margin: 0; }
+.roles dt { color: var(--color-primary-800); font-weight: 600; }
+.roles dd { margin: 0; }
+@media (max-width: 850px) {
+  .process ol, .roles { grid-template-columns: 1fr; gap: var(--space-4); }
+  .process li { padding-left: var(--space-10); position: relative; }
+  .process li::before { position: absolute; top: 4px; left: 0; border: 0; padding: 0; }
+  .process h3 { margin-top: 0; }
+  .roles p { margin-bottom: 0; }
+  .process, .roles, .directory { padding-block: var(--space-8); }
+}
+@media (max-width: 540px) {
+  .roles dl { grid-template-columns: 1fr; gap: var(--space-1); }
+  .roles dd + dt { margin-top: var(--space-3); }
+}
 .directory h2 { margin-bottom: var(--space-4); }
 .directory a {
   display: grid;

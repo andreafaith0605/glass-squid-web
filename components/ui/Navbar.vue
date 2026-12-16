@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { policies } from '~/composables/usePolicies'
 
+const route = useRoute()
 const open = ref(false)
 const toggle = ref<HTMLButtonElement>()
 function close() {
@@ -26,7 +27,12 @@ function onBlur(event: FocusEvent) {
       </button>
       <nav id="primary" :class="{ open }" aria-label="Main">
         <NuxtLink to="/" @click="open = false">Home</NuxtLink>
-        <NuxtLink v-for="item in policies" :key="item.path" :to="item.path" @click="open = false">{{ item.name }}</NuxtLink>
+        <template v-if="route.path === '/'">
+          <a href="#how-it-works" @click="open = false">How it works</a>
+          <a href="#features" @click="open = false">Roles</a>
+          <a href="#compliance" @click="open = false">Compliance</a>
+        </template>
+        <NuxtLink v-for="item in policies" v-else :key="item.path" :to="item.path" @click="open = false">{{ item.name }}</NuxtLink>
       </nav>
     </div>
   </header>

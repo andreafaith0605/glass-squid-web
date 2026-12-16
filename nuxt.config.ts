@@ -9,18 +9,14 @@ export default defineNuxtConfig({
   // App configuration
   app: {
     head: {
-      title: 'Glass Squid - Transparent Expense Tracking for Student Organizations',
+      title: 'Hayag - Transparent Expense Tracking for Student Organizations',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Glass Squid gives student organizations one transparent record of their funds. Officers record transactions, a different officer verifies them, and members can see the same budget and supporting receipts.' },
+        { name: 'description', content: 'Explore student organization finances, privacy and data deletion with Hayag.' },
         { name: 'theme-color', content: '#0d9488' },
       ],
-      link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap' },
-      ],
+
     },
   },
 
@@ -50,7 +46,7 @@ export default defineNuxtConfig({
 
   // Nitro (server) configuration
   nitro: {
-    preset: 'vercel',
+    preset: process.env.NITRO_PRESET || 'vercel',
     minify: true,
   },
 
@@ -60,9 +56,9 @@ export default defineNuxtConfig({
     glassSquidApiProxyKey: process.env.GLASS_SQUID_API_PROXY_KEY,
     glassSquidWebProxyKey: process.env.GLASS_SQUID_WEB_PROXY_KEY,
     public: {
-      appName: 'Glass Squid',
-      appUrl: process.env.APP_URL || 'http://localhost:3000',
-      contactEmail: process.env.CONTACT_EMAIL || 'compliance@glass-squid.example',
+      appName: 'Hayag',
+      appUrl: process.env.APP_URL || 'https://hayag-vsudcst.vercel.app',
+      contactEmail: process.env.CONTACT_EMAIL || '',
       effectiveDate: 'December 4, 2026',
     },
   },

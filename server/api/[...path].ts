@@ -46,7 +46,7 @@ export default defineEventHandler(async (event) => {
   const target = new URL(apiPath, `${config.glassSquidApiBase.replace(/\/$/, '')}/`)
   target.search = event.node.req.url?.split('?')[1] || ''
 
-  const response = await fetch(target, { method, headers, body })
+  const response = await fetch(target, { method, headers, body, signal: AbortSignal.timeout(8000) })
   return new Response(response.body, {
     status: response.status,
     headers: {

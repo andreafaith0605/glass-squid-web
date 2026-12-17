@@ -58,7 +58,7 @@ export default defineNuxtConfig({
     public: {
       appName: 'Hayag',
       appUrl: process.env.APP_URL || 'https://hayag-vsudcst.vercel.app',
-      contactEmail: process.env.CONTACT_EMAIL || '',
+      contactEmail: process.env.CONTACT_EMAIL?.trim() || 'glasssquid.team@gmail.com',
       effectiveDate: 'December 4, 2026',
     },
   },

@@ -14,7 +14,7 @@ The public homepage and /legal/privacy, /legal/terms, /legal/cookies and /legal/
 
 ## Before publication
 
-- Set CONTACT_EMAIL to an approved, monitored team inbox before building. Without it the deletion link prepares only a subject and body. Confirm the recipient in the generated page before publishing.
+- CONTACT_EMAIL defaults to glasssquid.team@gmail.com. If Vercel overrides it, confirm the generated footer and deletion email draft use the approved team inbox before publishing.
 - Confirm APP_URL (defaults to https://hayag-vsudcst.vercel.app) and the December 4, 2026 effective date inherited from the repository. Rebuild after changing public configuration.
 - Have the responsible team review the terms, privacy wording, account verification, financial and audit record retention, deletion exceptions, response process and actual hosting logs. Confirm provider configuration and regions separately. These pages do not certify compliance.
 - Verify the separate Flask deployment and Supabase migration status before claiming those services are operational.
